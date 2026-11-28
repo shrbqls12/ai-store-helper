@@ -45,7 +45,36 @@ extra:document.getElementById('extra').value
 localStorage.setItem('storeInfo',JSON.stringify(data));
 document.getElementById('saved').textContent='매장 정보가 저장됐어요!';
 }
+
 function ask(){
+  const data=JSON.parse(localStorage.getItem('storeInfo')||'{}');
+  const q=document.getElementById('question').value.trim();
+  const result=document.getElementById('result');
+
+  if(!q){
+    result.textContent='질문을 입력해 주세요.';
+    return;
+  }
+
+  if(!data.name){
+    result.textContent='먼저 매장 정보를 등록해 주세요.';
+    return;
+  }
+
+  if(q.includes('영업') || q.includes('시간') || q.includes('몇 시')){
+    result.textContent=data.hours || '등록된 영업시간 정보가 없습니다.';
+  }
+  else if(q.includes('메뉴') || q.includes('가격') || q.includes('얼마')){
+    result.textContent=data.menu || '등록된 메뉴 정보가 없습니다.';
+  }
+  else if(q.includes('주소') || q.includes('주차') || q.includes('위치')){
+    result.textContent=data.extra || '등록된 추가 정보가 없습니다.';
+  }
+  else{
+    result.textContent='죄송해요. 등록된 매장 정보에서 답을 찾지 못했어요. 매장에 직접 문의해 주세요.';
+  }
+}
+
 const data=JSON.parse(localStorage.getItem('storeInfo')||'{}');
 const q=document.getElementById('question').value;
 const all=Object.values(data).join(' ');
